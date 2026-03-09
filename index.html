@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GAMATCA | Gambia Air Traffic Controllers Association</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --secondary: #0f172a;
+      --text: #111827;
+      --muted: #6b7280;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --line: #e5e7eb;
+      --shadow: 0 14px 40px rgba(15, 23, 42, 0.08);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    .container {
+      width: min(92%, var(--max));
+      margin: 0 auto;
+    }
+
+    .site-shell {
+      padding: 22px 0 40px;
+    }
+
+    .topnav {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(229,231,235,0.95);
+      padding: 14px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 18px;
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .brand-logo {
+      width: 160px;
+      height: 160px;
+      object-fit: contain;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 24px;
+      margin: 0;
+      padding: 0;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #374151;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    nav a.active {
+      color: var(--primary-dark);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: none;
+      border: 0;
+      font-size: 1.4rem;
+      cursor: pointer;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .page-hero {
+      margin-top: 18px;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 420px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+    }
+
+    .page-hero.home {
+      background:
+        linear-gradient(90deg, rgba(10,16,32,0.88) 0%, rgba(10,16,32,0.68) 38%, rgba(10,16,32,0.14) 78%),
+        url('BIA.jpg') center/cover no-repeat;
+
+    }
+
+    .page-hero.about {
+      background:
+        linear-gradient(90deg, rgba(10,16,32,0.90) 0%, rgba(10,16,32,0.66) 42%, rgba(10,16,32,0.18) 80%),
+        url('https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .page-hero.programs {
+      background:
+        linear-gradient(90deg, rgba(10,16,32,0.90) 0%, rgba(10,16,32,0.68) 40%, rgba(10,16,32,0.14) 80%),
+        url('BIA.jpg') center/cover no-repeat;
+    }
+
+    .page-hero.news {
+      background:
+        linear-gradient(90deg, rgba(10,16,32,0.88) 0%, rgba(10,16,32,0.66) 40%, rgba(10,16,32,0.18) 80%),
+        url('https://images.unsplash.com/photo-1529074963764-98f45c47344b?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .page-hero.contact {
+      background:
+        linear-gradient(90deg, rgba(10,16,32,0.90) 0%, rgba(10,16,32,0.66) 40%, rgba(10,16,32,0.20) 80%),
+        url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+    }
+
+    .page-hero.gallery {
+      background:
+        linear-gradient(90deg, rgba(10,16,32,0.90) 0%, rgba(10,16,32,0.66) 40%, rgba(10,16,32,0.18) 80%),
+        url('barrow2.jpeg') center/cover no-repeat;
+    }
+
+    .hero-content {
+      width: min(58%, 700px);
+      padding: 54px 48px;
+      color: white;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.14);
+      color: #dbeafe;
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(2.3rem, 4vw, 4rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .hero-content p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.88);
+      max-width: 640px;
+      margin: 0 0 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 24px rgba(37,99,235,0.24);
+    }
+
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    .btn-light {
+      background: white;
+      color: var(--text);
+    }
+
+    section { margin-top: 34px; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 2rem;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      max-width: 1280px;
+    }
+
+    .grid-2, .grid-3, .grid-4 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card,
+    .feature-card,
+    .profile-card,
+    .news-card,
+    .panel-card,
+    .form-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid rgba(229,231,235,0.95);
+      box-shadow: var(--shadow);
+    }
+
+    .card,
+    .panel-card,
+    .form-card {
+      padding: 24px;
+    }
+
+    .card h3,
+    .panel-card h3,
+    .form-card h3 {
+      margin-top: 0;
+    }
+
+    .card p,
+    .panel-card p,
+    .form-card p {
+      margin: 0;
+      color: #4b5563;
+    }
+
+    .dark-panel {
+      border-radius: 26px;
+      background:
+        radial-gradient(circle at top right, rgba(255,255,255,0.08), transparent 22%),
+        linear-gradient(135deg, #05070d 0%, #0b1220 60%, #111827 100%);
+      color: white;
+      padding: 38px;
+      box-shadow: var(--shadow);
+    }
+
+    .dark-panel h2,
+    .dark-panel h3 {
+      color: white;
+      margin-top: 0;
+    }
+
+    .dark-panel p {
+      color: rgba(255,255,255,0.82);
+    }
+
+    .list-clean {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: #4b5563;
+    }
+
+    .split-list {
+      display: grid;
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .split-item,
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--primary);
+      margin-top: 8px;
+      flex-shrink: 0;
+    }
+
+    .feature-image,
+    .profile-photo,
+    .news-image {
+      background-size: cover;
+      background-position: center;
+    }
+
+    .feature-card,
+    .profile-card,
+    .news-card {
+      overflow: hidden;
+    }
+
+    .feature-image {
+      height: 220px;
+      position: relative;
+    }
+
+    .feature-image::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(17,24,39,0.10), rgba(17,24,39,0.78));
+    }
+
+    .feature-body {
+      position: relative;
+      margin-top: -90px;
+      color: white;
+      padding: 0 20px 20px;
+      z-index: 1;
+      min-height: 180px;
+      display: flex;
+      flex-direction: column;
+      justify-content: end;
+    }
+
+    .feature-tag,
+    .news-meta {
+      display: inline-block;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .feature-tag {
+      background: rgba(255,255,255,0.16);
+    }
+
+    .news-meta {
+      background: #e0edff;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+    }
+
+    .feature-body h3,
+    .news-body h3 {
+      margin: 0 0 8px;
+    }
+
+    .feature-body p {
+      margin: 0;
+      color: rgba(255,255,255,0.86);
+      font-size: 0.92rem;
+    }
+
+    .profile-photo { height: 220px; }
+    .gallery-photo { height: 260px; background-size: cover; background-position: center top; }
+    .achievement-list { margin: 14px 0 0; padding-left: 18px; color: #4b5563; }
+    .spotlight-card { padding: 28px; }
+    .gallery-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+    .badge-ribbon { display: inline-block; padding: 7px 12px; border-radius: 999px; background: #e0edff; color: var(--primary-dark); font-size: 0.82rem; font-weight: 700; margin-bottom: 12px; }
+    .profile-body { padding: 18px; }
+    .profile-body h3 { margin: 0 0 6px; }
+    .profile-body p { margin: 0; color: var(--muted); }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 1.8rem;
+      margin-bottom: 8px;
+      color: white;
+    }
+
+    .stat-card span {
+      color: rgba(255,255,255,0.86);
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .news-image { height: 280px; }
+    .news-body { padding: 24px; }
+    .news-body p { margin: 0; color: #4b5563; }
+
+    .notice-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .notice-item {
+      padding: 18px 20px;
+      border-left: 4px solid var(--primary);
+      background: white;
+      border-radius: 0 18px 18px 0;
+      box-shadow: var(--shadow);
+      border-top: 1px solid rgba(229,231,235,0.95);
+      border-right: 1px solid rgba(229,231,235,0.95);
+      border-bottom: 1px solid rgba(229,231,235,0.95);
+    }
+
+    .notice-item h3 { margin: 0 0 6px; }
+    .notice-item p { margin: 0; color: #4b5563; }
+
+    form {
+      display: grid;
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      color: #1f2937;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font: inherit;
+    }
+
+    textarea { resize: vertical; }
+
+    .footer {
+      margin-top: 34px;
+      border-radius: 26px;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,0.1), rgba(0,0,0,0.4)),
+        linear-gradient(135deg, #03060d 0%, #0b1220 55%, #101827 100%);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    .footer-main {
+      padding: 34px 32px 24px;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr 1fr;
+      gap: 24px;
+    }
+
+    .footer h3,
+    .footer h4 {
+      margin-top: 0;
+      color: white;
+    }
+
+    .footer p,
+    .footer li,
+    .footer a {
+      color: rgba(255,255,255,0.74);
+      font-size: 0.94rem;
+    }
+
+    .footer ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 16px 32px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-4, .grid-3, .footer-main, .stats-grid { grid-template-columns: 1fr 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .hero-content { width: 100%; }
+    }
+
+    @media (max-width: 760px) {
+      .mobile-toggle { display: block; }
+      nav { display: none; width: 100%; }
+      nav.open { display: block; }
+      nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-top: 10px;
+        gap: 14px;
+      }
+      .grid-4, .grid-3, .grid-2, .footer-main, .stats-grid { grid-template-columns: 1fr; }
+      .topnav { padding: 14px 16px; }
+      .hero-content, .dark-panel, .footer-main, .footer-bottom { padding-left: 20px; padding-right: 20px; }
+      .page-hero { min-height: auto; }
+      .hero-content { padding-top: 44px; padding-bottom: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="site-shell">
+    <div class="container">
+      <header class="topnav">
+        <a class="brand" href="#home" data-page-link="home">
+          <img src="logo.jpeg" alt="GAMATCA Logo" class="brand-logo" />
+          <span><h1>GAMATCA</h1></span>
+        </a>
+        <button class="mobile-toggle" id="menuBtn" aria-label="Toggle menu">☰</button>
+        <nav id="navMenu">
+          <ul>
+            <li><a href="#home" data-page-link="home" class="active">Home</a></li>
+            <li><a href="#about" data-page-link="about">About Us</a></li>
+            <li><a href="#programs" data-page-link="programs">Programs</a></li>
+            <li><a href="#news" data-page-link="news">Latest News</a></li>
+            <li><a href="#gallery" data-page-link="gallery">Gallery</a></li>
+              <li><a href="#contact" data-page-link="contact">Contact Us</a></li>
+            </ul>
+        </nav>
+      </header>
+
+      <main>
+        <section id="home" class="page active">
+          <section class="page-hero home">
+            <div class="hero-content">
+              <span class="eyebrow">Official Voice of Air Traffic Controllers in The Gambia</span>
+              <h1>Professional unity for safer skies and stronger air traffic services</h1>
+              <p>
+                GAMATCA represents Air Traffic Controllers in The Gambia and serves as the professional body that unites controllers working within the country's air navigation system. The association promotes operational safety, strengthens professional standards, and works continuously to improve the conditions under which controllers perform their duties. Through collaboration with aviation authorities, training institutions, and international professional bodies, GAMATCA supports the development of a modern, reliable, and efficient air traffic service environment. By advocating for the interests of controllers while emphasizing responsibility and professionalism, the association contributes to safer skies for passengers, airlines, and the broader aviation community.
+              </p>
+              <div class="hero-actions">
+                <a href="#about" data-page-link="about" class="btn btn-light">Who We Are</a>
+                <a href="#programs" data-page-link="programs" class="btn btn-primary">Explore Our Work</a>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>What GAMATCA stands for</h2>
+                <p>The association exists to protect the profession of Air Traffic Control, improve the working environment of its members, and contribute to the continuous development of a safe aviation system in The Gambia. By bringing controllers together under one professional organization, GAMATCA promotes collective dialogue, knowledge sharing, and coordinated efforts to address operational challenges. The association also plays an important role in helping decision‑makers understand the operational realities of air traffic control, ensuring that policies and improvements reflect the needs of those responsible for managing aircraft movements safely and efficiently.</p>
+              </div>
+            </div>
+            <div class="grid-4">
+              <article class="feature-card">
+                <div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=900&q=80');"></div>
+                <div class="feature-body">
+                  <span class="feature-tag">Safety</span>
+                  <h3>Operational excellence</h3>
+                  <p>Promoting safe, orderly, and efficient air navigation within Gambian airspace.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80');"></div>
+                <div class="feature-body">
+                  <span class="feature-tag">Profession</span>
+                  <h3>Controller development</h3>
+                  <p>Strengthening technical knowledge, judgment, and professionalism across the ATC community.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80');"></div>
+                <div class="feature-body">
+                  <span class="feature-tag">Representation</span>
+                  <h3>Member advocacy</h3>
+                  <p>Representing controllers in matters involving welfare, rights, and professional interests.</p>
+                </div>
+              </article>
+              <article class="feature-card">
+                <div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80');"></div>
+                <div class="feature-body">
+                  <span class="feature-tag">Collaboration</span>
+                  <h3>Aviation partnership</h3>
+                  <p>Working with regulators, management, and industry partners to advance aviation services.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section>
+            <div class="dark-panel">
+              <h2>Why the association matters</h2>
+              <p>
+                Air Traffic Controllers carry out safety-critical duties that require precision, discipline,
+                communication, and sound judgment. GAMATCA helps ensure that the profession is respected,
+                that members are supported, and that the system around them continues to improve.
+              </p>
+              <div class="stats-grid">
+                <div class="stat-card"><strong>Safety</strong><span>Core operational priority</span></div>
+                <div class="stat-card"><strong>Welfare</strong><span>Better support for members</span></div>
+                <div class="stat-card"><strong>Standards</strong><span>Stronger professional practice</span></div>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="about" class="page">
+          <section class="page-hero about">
+            <div class="hero-content">
+              <span class="eyebrow">About the Association</span>
+              <h1>Built to serve the profession and strengthen aviation safety</h1>
+              <p>
+                GAMATCA exists to organize Air Traffic Controllers in The Gambia into a recognized professional body that promotes unity, responsibility, and professional integrity within the aviation sector. The association serves as a structured platform where controllers can collectively address professional concerns, share operational knowledge, and contribute to the improvement of air navigation services. By representing the collective voice of controllers, GAMATCA works with aviation authorities, airport management, and international aviation organizations to support the safe and efficient delivery of air traffic services across Gambian airspace.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Who we are</h3>
+                <p>
+                  GAMATCA is a non-profit, non-political professional association that brings together controllers
+                  working in The Gambia. It provides a formal platform for professional identity, unity, and cooperation.
+                </p>
+                <div class="split-list">
+                  <div class="split-item"><span class="dot"></span><div>Based at Banjul International Airport, Yundum.</div></div>
+                  <div class="split-item"><span class="dot"></span><div>Focused on controller welfare, standards, and safety.</div></div>
+                  <div class="split-item"><span class="dot"></span><div>Connected to the wider international controller community through IFATCA.</div></div>
+                </div>
+              </div>
+              <div class="dark-panel">
+                <h2>What guides the association</h2>
+                <p>
+                  The association is guided by the need to preserve professional dignity, improve working conditions,
+                  and help Air Traffic Controllers perform a delicate and essential public safety function under suitable conditions.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>Mission, vision, and purpose</h2>
+                <p>These statements explain the long-term role of GAMATCA in the profession and in the aviation sector.</p>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="card"><h3>Mission</h3><p>To promote safety, efficiency, professionalism, and collective representation among Air Traffic Controllers in The Gambia.</p></div>
+              <div class="card"><h3>Vision</h3><p>To be a respected national and international professional voice that helps shape safer and stronger air traffic services.</p></div>
+              <div class="card"><h3>Purpose</h3><p>To protect member welfare, improve conditions of service, and contribute to aviation development through organized professional action.</p></div>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>Executive Leadership</h2>
+                <p>The Executive Council provides leadership, strategic direction, and administrative oversight for the association. Each member of the executive team plays a distinct role in ensuring that GAMATCA fulfills its constitutional mandate, supports the professional interests of Air Traffic Controllers, and contributes to aviation safety and development in The Gambia.</p>
+              </div>
+            </div>
+            <div class="grid-4">
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('ceesay.jpg');"></div>
+                <div class="profile-body">
+                  <h3>President</h3>
+                  <p><strong>Name: </strong>Mr. Lamin K Ceesay</p>
+                  <p><strong>Role:</strong> President</p>
+                  <p>The President serves as the principal representative and leader of GAMATCA. This position provides overall direction for the association, presides over meetings, and ensures that the objectives and policies of the organization are effectively implemented. The President represents the association in official engagements with government institutions, aviation authorities, airport management, and international organizations such as IFATCA. Through strategic leadership and collaboration with the Executive Council, the President ensures that the association continues to advance the interests of Air Traffic Controllers while supporting aviation safety and operational excellence.</p>
+                </div>
+              </article>
+
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('manjang.jpg');"></div>
+                <div class="profile-body">
+                  <h3>Vice President</h3>
+                  <p><strong>Name: </strong>Mr. Alagie Manjang</p>
+                  <p><strong>Role:</strong> Vice President</p>
+                  <p>The Vice President supports the President in coordinating the activities of the association and helps oversee the work of committees and special initiatives. In the absence of the President, the Vice President presides over meetings and ensures continuity of leadership. The role also involves monitoring the progress of association programs, encouraging collaboration among members, and ensuring that key professional activities such as workshops, seminars, and committee tasks are effectively implemented.</p>
+                </div>
+              </article>
+
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('pierre.jpg');"></div>
+                <div class="profile-body">
+                  <h3>Secretary General</h3>
+                  <p><strong>Name: </strong>Mr. Pierre Camara</p>
+                  <p><strong>Role:</strong> Secretary</p>
+                  <p>The Secretary General manages the administrative functions of the association and ensures that official records, correspondence, and meeting documentation are properly maintained. This position is responsible for preparing meeting agendas, recording minutes, issuing official notices, and maintaining communication between the Executive Council and the membership. The Secretary General plays an important role in preserving institutional continuity and ensuring transparency in the association's activities.</p>
+                </div>
+              </article>
+
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('mj.jpg');"></div>
+                <div class="profile-body">
+                  <h3>Financial Secretary</h3>
+                  <p><strong>Name: </strong>Mrs. Mariama S Jallow</p>
+                  <p><strong>Role:</strong> Finance</p>
+                  <p>The Financial Secretary oversees the financial administration of the association. This includes maintaining accurate financial records, managing membership dues, preparing financial reports, and ensuring that the association's funds are used responsibly in support of its programs and objectives. The Financial Secretary works closely with the Executive Council and relevant committees to ensure financial transparency, accountability, and sustainability of the association's activities.</p>
+                </div>
+              </article>
+
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('habibou.jpeg');"></div>
+                <div class="profile-body">
+                  <h3>Public Relations Officer</h3>
+                  <p><strong>Name: </strong>Mr. Habibou Jallow</p>
+                  <p><strong>Role:</strong>Communication and Public Engagement</p>
+                  <p>The Public Relations Officer manages the public image and communications of the association. This role involves coordinating media relations, disseminating information about GAMATCA programs and activities, and strengthening relationships with aviation stakeholders and the public. The PRO ensures that the association communicates effectively with its members while promoting awareness of the important work performed by Air Traffic Controllers.</p>
+                </div>
+              </article>
+
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('barrow.jpeg');"></div>
+                <div class="profile-body">
+                  <h3>Asst Public Relations Officer</h3>
+                  <p><strong>Name: </strong>Mr. Momodou Lamin Barrow</p>
+                  <p><strong>Role:</strong>Assistant Communication and Public Engagement</p>
+                  <p>The Public Relations Officer manages the public image and communications of the association. This role involves coordinating media relations, disseminating information about GAMATCA programs and activities, and strengthening relationships with aviation stakeholders and the public. The PRO ensures that the association communicates effectively with its members while promoting awareness of the important work performed by Air Traffic Controllers.</p>
+                </div>
+              </article>
+
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('jarju.jpg');"></div>
+                <div class="profile-body">
+                  <h3>Auditor</h3>
+                  <p><strong>Name: </strong>Mr. Baboucarr Jarju</p>
+                  <p><strong>Role:</strong> Audit and Evaluation</p>
+                  <p>The Auditor provides independent oversight of the association's financial records and operational procedures. The role ensures that financial practices comply with the constitution and internal regulations of the association. By reviewing accounts and providing periodic reports to the membership, the Auditor helps maintain transparency, accountability, and trust within the organization.</p>
+                </div>
+              </article>
+
+              <article class="profile-card">
+                <div class="profile-photo" style="background-image:url('omz.jpg');"></div>
+                <div class="profile-body">
+                  <h3>Executive Member</h3>
+                  <p><strong>Name: </strong>Mr. Omar Jammeh</p>
+                  <p><strong>Role:</strong> Strategic Support and Committee Liaison</p>
+                  <p>The Executive Member supports the Executive Council by assisting with strategic initiatives, committee coordination, and member engagement. This role helps ensure that decisions taken by the leadership are effectively implemented and that members' perspectives are represented in executive discussions. Executive Members often assist in organizing programs, supporting operational activities, and strengthening collaboration within the association.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="programs" class="page">
+          <section class="page-hero programs">
+            <div class="hero-content">
+              <span class="eyebrow">Programs and Activities</span>
+              <h1>Practical programs for a stronger controller profession</h1>
+              <p>
+                GAMATCA’s programs are designed around the real work and responsibilities of an Air Traffic Controllers’ Association. These initiatives aim to strengthen technical competence, enhance safety awareness, and support the professional growth of controllers. Through workshops, technical discussions, collaborative meetings, and international engagement, the association creates opportunities for controllers to continuously improve their knowledge and operational performance. These programs also help ensure that controllers remain informed about evolving aviation procedures, technologies, and regulatory developments affecting the global aviation system.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>Program areas</h2>
+                <p>Each program area reflects a responsibility that directly supports Air Traffic Controllers and aviation operations.</p>
+              </div>
+            </div>
+            <div class="grid-4">
+              <article class="feature-card"><div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1517479149777-5f3b1511d5ad?auto=format&fit=crop&w=900&q=80');"></div><div class="feature-body"><span class="feature-tag">Training</span><h3>Technical workshops</h3><p>Sessions that improve technical knowledge, coordination, procedures, and operational judgment.</p></div></article>
+              <article class="feature-card"><div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80');"></div><div class="feature-body"><span class="feature-tag">Safety</span><h3>Operational review</h3><p>Programs that support safer working environments, better tools, and improved procedures.</p></div></article>
+              <article class="feature-card"><div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=80');"></div><div class="feature-body"><span class="feature-tag">Representation</span><h3>Professional advocacy</h3><p>Work that protects rights, supports welfare, and strengthens the voice of controllers.</p></div></article>
+              <article class="feature-card"><div class="feature-image" style="background-image:url('https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&fit=crop&w=900&q=80');"></div><div class="feature-body"><span class="feature-tag">Engagement</span><h3>Industry cooperation</h3><p>Partnerships and exchanges with aviation bodies, regulators, and international associations.</p></div></article>
+            </div>
+          </section>
+
+          <section>
+            <div class="grid-2">
+              <div class="card">
+                <h3>Committee-led work</h3>
+                <p>The Professional, Technical, and Financial Committees allow GAMATCA to turn policy goals into practical work streams and organized activities.</p>
+                <ul class="list-clean">
+                  <li>Professional Committee: learning, licensing, symposiums, and public understanding of the ATC role</li>
+                  <li>Technical Committee: equipment, procedures, working environment, and operational recommendations</li>
+                  <li>Financial Committee: funding strategy, dues management, and sustainability of activities</li>
+                </ul>
+              </div>
+              <div class="dark-panel">
+                <h2>Program value</h2>
+                <p>
+                  Good association programs do more than organize events. They protect standards, build knowledge,
+                  strengthen internal cohesion, and help the profession remain respected and effective.
+                </p>
+              </div>
+            </div>
+          </section>
+        </section>
+
+        <section id="news" class="page">
+          <section class="page-hero news">
+            <div class="hero-content">
+              <span class="eyebrow">News and Notices</span>
+              <h1>Updates that keep members informed and engaged</h1>
+              <p>
+                This page provides official announcements, meeting notices, professional updates, committee activities, conference participation reports, and other developments relevant to the work of GAMATCA. Regular communication is an important part of maintaining a strong professional community. By keeping members informed about association activities, industry developments, and upcoming events, the Latest News section helps ensure transparency, participation, and continued engagement among members of the association.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head"><div><h2>Featured update</h2><p>Use the featured space for the most important current announcement.</p></div></div>
+            <article class="news-card">
+              <div class="news-image" style="background-image:url('https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=1200&q=80');"></div>
+              <div class="news-body">
+                <span class="news-meta">Executive Notice</span>
+                <h3>GAMATCA expands technical and professional development activities</h3>
+                <p>Members can use this section for major updates about workshops, policy positions, safety matters, committee actions, or national and international participation.</p>
+              </div>
+            </article>
+          </section>
+
+          <section>
+            <div class="section-head"><div><h2>Current notice areas</h2><p>News on this page should be practical, timely, and directly relevant to the association’s work.</p></div></div>
+            <div class="notice-list">
+              <div class="notice-item"><h3>Meeting notices</h3><p>Publish AGM dates, General Meeting schedules, Special General Meeting notices, and attendance guidance.</p></div>
+              <div class="notice-item"><h3>Training and symposiums</h3><p>Share updates about technical workshops, professional development sessions, and controller knowledge-building activities.</p></div>
+              <div class="notice-item"><h3>IFATCA and external engagement</h3><p>Provide updates on conference participation, delegation reports, and international professional exchanges.</p></div>
+              <div class="notice-item"><h3>Committee work</h3><p>Highlight practical outputs from the Professional, Technical, and Financial Committees.</p></div>
+            </div>
+          </section>
+        </section>
+
+        <section id="gallery" class="page">
+          <section class="page-hero gallery">
+            <div class="hero-content">
+              <span class="eyebrow">Gallery and Staff Recognition</span>
+              <h1>Celebrating the people behind safe and efficient air traffic services</h1>
+              <p>
+                The Gallery page highlights association activities, professional moments, and the achievements of members whose work reflects the standards of excellence, discipline, and service expected in Air Traffic Control. It is also a space to recognize outstanding staff contributions through a Staff of the Week feature.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>Staff of the Week</h2>
+                <p>This section recognizes a member whose recent work, professionalism, or contribution has stood out within the association or operational environment. It can be updated weekly or monthly to highlight excellence, leadership, teamwork, and commitment to safe air traffic services.</p>
+              </div>
+            <div class="gallery-grid">
+              <article class="profile-card spotlight-card">
+                <span class="badge-ribbon">Staff of the Week</span>
+                <h3>Momodou Lamin Barrow</h3>
+                <p><strong>Position:</strong> Air Traffic Control Officer</p>
+                <p><strong>Unit:</strong> Air Traffic Services Operations</p>
+                <p>
+                  Momodou Lamin Barrow is being recognized for consistent professionalism, calm decision-making under operational pressure, and his strong contribution to safe and efficient coordination within the ATC environment. He has built a reputation for discipline, teamwork, and commitment to operational standards, making him a valued member of the professional community.
+                </p>
+                <p>
+                  In his recent work, he demonstrated strong communication, situational awareness, and operational focus while supporting colleagues during demanding traffic periods. His contribution reflects the values GAMATCA seeks to encourage in every controller: professionalism, reliability, service, and safety-conscious performance.
+                </p>
+                <ul class="achievement-list">
+                  <li>Recognized for excellent coordination during high-traffic operational periods</li>
+                  <li>Contributed to internal knowledge sharing and mentoring of junior staff</li>
+                  <li>Maintained strong adherence to safety, communication, and procedural standards</li>
+                  <li>Supported a positive and professional working environment within the team</li>
+                </ul>
+              </article>
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('barrow1.jpeg');"></div>
+                <div class="profile-body">
+                  <h3>Biography Snapshot</h3>
+                  <p>
+                    With years of commitment to aviation service, Momodou continues to demonstrate the qualities expected of a strong ATC professional: sound judgment, clear communication, teamwork, and dedication to operational safety. His professional journey reflects a balance of operational competence and supportive leadership within the working environment.
+                  </p>
+                  <p>
+                    He is known among colleagues for his disciplined approach to responsibilities, readiness to support junior staff, and positive contribution to team coordination. His recognition as Staff of the Week highlights both personal excellence and the wider culture of professionalism that GAMATCA seeks to promote.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>Member Achievement Highlights</h2>
+                <p>Use this section to showcase recent achievements, awards, conference participation, training milestones, and professional contributions by GAMATCA members. It helps create a culture of recognition while also documenting the growth and visibility of the association.</p>
+              </div>
+            <div class="grid-3">
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('ATC2.jpeg');"></div>
+                <div class="profile-body">
+                  <h3>Training Milestone</h3>
+                  <p>A member successfully completed an advanced operational training program focused on communication efficiency and procedural accuracy.</p>
+                </div>
+              </article>
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('OMZ1.jpg');"></div>
+                <div class="profile-body">
+                  <h3>Conference Participation</h3>
+                  <p>GAMATCA members represented the association in a professional aviation forum and contributed to discussions on controller development and safety.</p>
+                </div>
+              </article>
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('MJ1.jpg');"></div>
+                <div class="profile-body">
+                  <h3>Operational Excellence</h3>
+                  <p>A member was commended internally for professionalism, teamwork, and consistent performance in support of safe air traffic operations.</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section>
+            <div class="section-head">
+              <div>
+                <h2>Association Gallery</h2>
+                <p>Showcase visual moments from meetings, workshops, outreach, technical sessions, and social activities that strengthen the association. This space can also be used to preserve institutional memory and present the human side of the profession to visitors and stakeholders.</p>
+              </div>
+            <div class="grid-4">
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('ATC1.jpg');"></div>
+                <div class="profile-body"><h3>General Meeting</h3><p>Members engaged in policy, planning, and professional discussion.</p></div>
+              </article>
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('sanna1.jpg');"></div>
+                <div class="profile-body"><h3>Workshop Session</h3><p>Professional learning activities designed to strengthen controller competence.</p></div>
+              </article>
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('committe.jpg');"></div>
+                <div class="profile-body"><h3>Committee Work</h3><p>Collaborative planning and follow-up on association priorities.</p></div>
+              </article>
+              <article class="profile-card">
+                <div class="gallery-photo" style="background-image:url('sanna3.jpg');"></div>
+                <div class="profile-body"><h3>Annual IFATCA</h3><p>Building unity and professional connection among member nations.</p></div>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="contact" class="page">
+          <section class="page-hero contact">
+            <div class="hero-content">
+              <span class="eyebrow">Official Communication</span>
+              <h1>Get in touch with the association</h1>
+              <p>
+                The contact page serves as the primary communication channel between the association and external stakeholders, aviation professionals, members of the public, and partner organizations. Whether the inquiry relates to association programs, aviation cooperation, training opportunities, media communication, or general questions about GAMATCA, this page provides a simple and structured way to reach the association. Messages received through this page help the executive council understand stakeholder needs and maintain effective communication with the aviation community.
+              </p>
+            </div>
+          </section>
+
+          <section>
+            <div class="grid-2">
+              <div class="form-card">
+                <h3>Send a message</h3>
+                <p>Please complete the form below and provide the reason for your inquiry.</p>
+                <form>
+                  <div class="grid-2">
+                    <div>
+                      <label for="first-name">First Name</label>
+                      <input id="first-name" type="text" placeholder="Enter your first name" required />
+                    </div>
+                    <div>
+                      <label for="last-name">Last Name</label>
+                      <input id="last-name" type="text" placeholder="Enter your last name" required />
+                    </div>
+                  </div>
+                  <div>
+                    <label for="email">Email Address</label>
+                    <input id="email" type="email" placeholder="Enter your email address" required />
+                  </div>
+                  <div>
+                    <label for="reason">Reason for Contact</label>
+                    <select id="reason" required>
+                      <option value="">Select a reason</option>
+                      <option>General Inquiry</option>
+                      <option>Association Programs</option>
+                      <option>Media / Public Relations</option>
+                      <option>Partnership / Collaboration</option>
+                      <option>Meeting or Event Information</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="message">Message</label>
+                    <textarea id="message" rows="5" placeholder="Write your message here"></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+              </div>
+              <div class="panel-card">
+                <h3>Contact information</h3>
+                <p>Use this area for official office details, communication channels, and response expectations.</p>
+                <div class="split-list">
+                  <div class="split-item"><span class="dot"></span><div><strong>Email:</strong> info@gamatca.org</div></div>
+                  <div class="split-item"><span class="dot"></span><div><strong>Location:</strong> Banjul International Airport, Yundum, The Gambia</div></div>
+                  <div class="split-item"><span class="dot"></span><div><strong>Phone:</strong> +220 361 9622</div></div>
+                  <div class="split-item"><span class="dot"></span><div><strong>Use cases:</strong> partnership requests, official notices, program questions, and general association communication</div></div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="footer-main">
+          <div>
+            <h3>GAMATCA</h3>
+            <p>The professional association for Air Traffic Controllers in The Gambia.</p>
+          </div>
+          <div>
+            <h4>Quick Links</h4>
+            <ul>
+              <li><a href="#home" data-page-link="home">Home</a></li>
+              <li><a href="#about" data-page-link="about">About Us</a></li>
+              <li><a href="#programs" data-page-link="programs">Programs</a></li>
+              <li><a href="#news" data-page-link="news">Latest News</a></li>
+            <li><a href="#gallery" data-page-link="gallery">Gallery</a></li>
+            <li><a href="#contact" data-page-link="contact">Contact Us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>Association Focus</h4>
+            <ul>
+              <li>Safety</li>
+              <li>Representation</li>
+              <li>Professional Standards</li>
+              <li>Industry Cooperation</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Location</h4>
+            <ul>
+              <li>Banjul International Airport</li>
+              <li>Yundum, The Gambia</li>
+              <li>info@gamatca.org</li>
+              <li>+220 000 0000</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <div>© 2026 GAMATCA. All rights reserved.</div>
+          <div>Professionalism · Safety · Representation</div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('menuBtn');
+    const navMenu = document.getElementById('navMenu');
+    menuBtn.addEventListener('click', () => navMenu.classList.toggle('open'));
+
+    const pages = document.querySelectorAll('.page');
+    const pageLinks = document.querySelectorAll('[data-page-link]');
+
+    function showPage(pageId) {
+      pages.forEach(page => page.classList.toggle('active', page.id === pageId));
+      pageLinks.forEach(link => link.classList.toggle('active', link.dataset.pageLink === pageId));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    pageLinks.forEach(link => {
+      link.addEventListener('click', (e) => {
+        const pageId = link.dataset.pageLink;
+        if (pageId) {
+          e.preventDefault();
+          showPage(pageId);
+          history.replaceState(null, '', '#' + pageId);
+          navMenu.classList.remove('open');
+        }
+      });
+    });
+
+    const initial = window.location.hash.replace('#', '');
+    if (initial && document.getElementById(initial)) {
+      showPage(initial);
+    } else {
+      showPage('home');
+    }
+  </script>
+</body>
+</html>
